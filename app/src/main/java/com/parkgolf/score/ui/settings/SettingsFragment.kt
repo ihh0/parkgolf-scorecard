@@ -64,6 +64,10 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
             }
         }
 
+        binding.switchPinchZoom.isChecked = store.pinchZoomEnabled
+        binding.switchPinchZoom.setOnCheckedChangeListener { _, checked ->
+            store.pinchZoomEnabled = checked
+        }
         binding.etDefaultName.setText(store.defaultPlayerName)
         binding.etDefaultName.doAfterTextChanged { text ->
             val name = text?.toString()?.trim().orEmpty()
