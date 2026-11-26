@@ -109,6 +109,9 @@
     <string name="font_xxlarge">아주 크게</string>
     <string name="font_xxxlarge">더욱 크게</string>
     <string name="font_xxxxlarge">가장 크게</string>
+    <string name="font_zoom_indicator">글꼴 · %s</string>
+    <string name="pinch_zoom_title">실시간 글꼴 확대/축소</string>
+    <string name="pinch_zoom_desc">두 손가락으로 어디서나 글자 크기를 조절해요</string>
     <string name="font_preview_glyph">가</string>
     <string name="create_course">코스 작성</string>
     <string name="create_course_empty">빈 코스 작성</string>
