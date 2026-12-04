@@ -12,5 +12,6 @@ data class RoundEntity(
     val players: List<String>,
     val holes: List<HoleSpec>,
     val scores: List<List<Int?>>,
-    val status: String   // "IN_PROGRESS" | "COMPLETED"
+    val status: String,   // "IN_PROGRESS" | "COMPLETED"
+    val lastEditedAt: Long? = null
 )

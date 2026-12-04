@@ -11,7 +11,8 @@ fun RoundEntity.toDomain(): Round = Round(
     players = players,
     holes = holes,
     scores = scores,
-    status = RoundStatus.valueOf(status)
+    status = RoundStatus.valueOf(status),
+    lastEditedAt = lastEditedAt
 )
 
 fun Round.toEntity(): RoundEntity = RoundEntity(
@@ -21,5 +22,6 @@ fun Round.toEntity(): RoundEntity = RoundEntity(
     players = players,
     holes = holes,
     scores = scores,
-    status = status.name
+    status = status.name,
+    lastEditedAt = lastEditedAt
 )

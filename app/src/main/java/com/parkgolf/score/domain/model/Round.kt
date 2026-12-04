@@ -15,5 +15,6 @@ data class Round(
     val players: List<String>,            // size 1..4
     val holes: List<HoleSpec>,
     val scores: List<List<Int?>>,         // [player][hole]
-    val status: RoundStatus
+    val status: RoundStatus,
+    val lastEditedAt: Long? = null        // null = 수정된 적 없음
 )
