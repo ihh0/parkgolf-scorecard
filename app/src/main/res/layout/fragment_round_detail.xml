@@ -7,13 +7,27 @@
         android:layout_weight="1" android:paddingHorizontal="@dimen/screen_padding" android:layout_marginTop="@dimen/screen_padding" android:layout_marginBottom="@dimen/screen_padding"
         android:requiresFadingEdge="vertical"
         android:fadingEdgeLength="@dimen/scroll_fade">
-        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:fillViewport="true" android:scrollbars="horizontal"
-            android:requiresFadingEdge="horizontal"
-            android:fadingEdgeLength="@dimen/scroll_fade">
-            <TableLayout android:id="@+id/tableGrid"
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView android:id="@+id/tvEditHint"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:background="@drawable/bg_card" />
-        </HorizontalScrollView>
+                android:text="@string/edit_hint" android:textColor="?attr/parkMutedForeground"
+                android:textSize="13sp" android:layout_marginBottom="8dp" />
+
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:fillViewport="true" android:scrollbars="horizontal"
+                android:requiresFadingEdge="horizontal"
+                android:fadingEdgeLength="@dimen/scroll_fade">
+                <TableLayout android:id="@+id/tableGrid"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card" />
+            </HorizontalScrollView>
+
+            <TextView android:id="@+id/tvEditStatus"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="?attr/parkMutedForeground" android:textSize="13sp"
+                android:layout_marginTop="10dp" android:visibility="gone" />
+        </LinearLayout>
     </ScrollView>
 </LinearLayout>

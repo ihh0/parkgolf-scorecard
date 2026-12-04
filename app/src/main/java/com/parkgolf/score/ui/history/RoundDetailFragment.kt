@@ -2,27 +2,75 @@ package com.parkgolf.score.ui.history
 
 import android.os.Bundle
 import android.view.View
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.parkgolf.score.App
 import com.parkgolf.score.R
+import com.parkgolf.score.data.ParkGolfRepository
 import com.parkgolf.score.databinding.FragmentRoundDetailBinding
+import com.parkgolf.score.domain.ScoreEditor
+import com.parkgolf.score.domain.model.Round
 import com.parkgolf.score.ui.common.ScoreTable
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class RoundDetailFragment : Fragment(R.layout.fragment_round_detail) {
+    private var binding: FragmentRoundDetailBinding? = null
+    private lateinit var repo: ParkGolfRepository
+    private var round: Round? = null
+    private val editedFormat = SimpleDateFormat("M월 d일 HH:mm", Locale.KOREA)
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val binding = FragmentRoundDetailBinding.bind(view)
-        binding.topBar.tvBarTitle.text = getString(R.string.title_round_detail)
-        binding.topBar.btnBack.setOnClickListener { findNavController().popBackStack() }
-        val repo = App.repo(requireActivity().application)
+        val b = FragmentRoundDetailBinding.bind(view)
+        binding = b
+        b.topBar.tvBarTitle.text = getString(R.string.title_round_detail)
+        b.topBar.btnBack.setOnClickListener { findNavController().popBackStack() }
+        repo = App.repo(requireActivity().application)
         val roundId = findNavController().previousBackStackEntry
-            ?.savedStateHandle?.get<Long>("roundId") ?: run { findNavController().popBackStack(); return }
+            ?.savedStateHandle?.get<Long>("roundId")
+            ?: run { findNavController().popBackStack(); return }
 
         viewLifecycleOwner.lifecycleScope.launch {
-            val round = repo.getRound(roundId) ?: run { findNavController().popBackStack(); return@launch }
-            ScoreTable.render(binding.tableGrid, round)  // 읽기 전용(onHoleClick 없음)
+            val loaded = repo.getRound(roundId)
+                ?: run { findNavController().popBackStack(); return@launch }
+            round = loaded
+            render(loaded)
         }
+    }
+
+    private fun render(r: Round) {
+        val b = binding ?: return
+        ScoreTable.render(b.tableGrid, r) { holeIndex ->
+            HoleScoreEditDialog.show(requireContext(), layoutInflater, r, holeIndex) { newScores ->
+                onHoleEdited(holeIndex, newScores)
+            }
+        }
+        val edited = r.lastEditedAt
+        if (edited != null) {
+            b.tvEditStatus.text = getString(R.string.record_edited_at, editedFormat.format(Date(edited)))
+            b.tvEditStatus.isVisible = true
+        } else {
+            b.tvEditStatus.isVisible = false
+        }
+    }
+
+    private fun onHoleEdited(holeIndex: Int, newScores: List<Int>) {
+        var r = round ?: return
+        newScores.forEachIndexed { p, v -> r = ScoreEditor.set(r, p, holeIndex, v) }
+        r = r.copy(lastEditedAt = System.currentTimeMillis())
+        round = r
+        viewLifecycleOwner.lifecycleScope.launch {
+            repo.saveRound(r)
+            render(r)
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        binding = null
     }
 }
