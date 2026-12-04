@@ -172,6 +172,10 @@
     <string name="nearby_distance_m">%1$dm</string>
     <string name="nearby_distance_km">%1$.1fkm</string>
 
+    <string name="record_edited_at">수정됨 · 마지막 수정 %s</string>
+    <string name="edit_hint">홀을 눌러 점수를 수정할 수 있어요</string>
+    <string name="hole_par_header">홀 %1$d · 파 %2$d</string>
+
     <!-- my stats -->
     <string name="title_my_stats">내 통계</string>
     <string name="open_my_stats">📊 내 통계 보기</string>
