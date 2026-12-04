@@ -60,6 +60,9 @@ class RoundDetailFragment : Fragment(R.layout.fragment_round_detail) {
 
     private fun onHoleEdited(holeIndex: Int, newScores: List<Int>) {
         var r = round ?: return
+        // 변경점이 없으면 저장·'수정됨' 상태줄 갱신을 건너뛴다.
+        val unchanged = newScores.indices.all { p -> r.scores[p][holeIndex] == newScores[p] }
+        if (unchanged) return
         newScores.forEachIndexed { p, v -> r = ScoreEditor.set(r, p, holeIndex, v) }
         r = r.copy(lastEditedAt = System.currentTimeMillis())
         round = r
