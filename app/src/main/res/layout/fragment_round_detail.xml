@@ -3,7 +3,7 @@
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:background="?attr/parkBackground">
     <include android:id="@+id/topBar" layout="@layout/view_top_bar" />
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+    <ScrollView android:id="@+id/detailScroll" android:layout_width="match_parent" android:layout_height="0dp"
         android:layout_weight="1" android:paddingHorizontal="@dimen/screen_padding" android:layout_marginTop="@dimen/screen_padding" android:layout_marginBottom="@dimen/screen_padding"
         android:requiresFadingEdge="vertical"
         android:fadingEdgeLength="@dimen/scroll_fade">

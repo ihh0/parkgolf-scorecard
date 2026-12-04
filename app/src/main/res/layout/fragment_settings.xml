@@ -5,7 +5,7 @@
 
     <include android:id="@+id/topBar" layout="@layout/view_top_bar" />
 
-    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+    <ScrollView android:id="@+id/settingsScroll" android:layout_width="match_parent" android:layout_height="0dp"
         android:layout_weight="1" android:fillViewport="true" android:paddingHorizontal="20dp" android:layout_marginTop="20dp" android:layout_marginBottom="20dp"
         android:requiresFadingEdge="vertical"
         android:fadingEdgeLength="@dimen/scroll_fade">
@@ -60,6 +60,24 @@
                     android:textSize="34dp" android:textStyle="bold" android:textColor="?attr/parkForeground" />
                 <TextView style="@style/ThemeRowLabel" android:text="@string/font_xxxxlarge" />
                 <ImageView android:id="@+id/checkFontXxxxlarge" style="@style/ThemeCheck" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:background="@drawable/bg_card" android:padding="16dp"
+                android:layout_marginTop="12dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/pinch_zoom_title" android:textStyle="bold"
+                        android:textColor="?attr/parkForeground" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/pinch_zoom_desc" android:textColor="?attr/parkMutedForeground"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchPinchZoom"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
 
             <View android:layout_width="match_parent" android:layout_height="2dp"
