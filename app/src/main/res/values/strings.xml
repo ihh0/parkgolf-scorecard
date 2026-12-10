@@ -192,4 +192,13 @@
     <string name="stats_empty_desc">이 범위에 해당하는 완료 게임이 없어요</string>
     <string name="stats_mode_bar">막대</string>
     <string name="stats_mode_line">꺾은선</string>
+
+    <!-- record share -->
+    <string name="share">공유</string>
+    <string name="share_scorecard_title">경기 기록 공유</string>
+    <string name="save_image">이미지 저장</string>
+    <string name="share_action">공유하기</string>
+    <string name="save_image_done">이미지를 저장했어요</string>
+    <string name="save_image_failed">이미지를 저장하지 못했어요</string>
+    <string name="save_image_permission_denied">저장하려면 저장소 권한이 필요해요</string>
 </resources>
