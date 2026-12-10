@@ -12,6 +12,7 @@ import com.parkgolf.score.data.ParkGolfRepository
 import com.parkgolf.score.databinding.FragmentRoundDetailBinding
 import com.parkgolf.score.domain.ScoreEditor
 import com.parkgolf.score.domain.model.Round
+import com.parkgolf.score.ui.common.ScorecardSharer
 import com.parkgolf.score.ui.common.ScoreTable
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -48,6 +49,12 @@ class RoundDetailFragment : Fragment(R.layout.fragment_round_detail) {
             HoleScoreEditDialog.show(requireContext(), layoutInflater, r, holeIndex) { newScores ->
                 onHoleEdited(holeIndex, newScores)
             }
+        }
+        b.topBar.btnBarAction.apply {
+            setImageResource(R.drawable.ic_share)
+            contentDescription = getString(R.string.share)
+            isVisible = true
+            setOnClickListener { ScorecardSharer.share(requireContext(), r) }
         }
         val edited = r.lastEditedAt
         if (edited != null) {
