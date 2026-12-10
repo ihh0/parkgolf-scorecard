@@ -192,4 +192,8 @@
     <string name="stats_empty_desc">이 범위에 해당하는 완료 게임이 없어요</string>
     <string name="stats_mode_bar">막대</string>
     <string name="stats_mode_line">꺾은선</string>
+
+    <!-- record share -->
+    <string name="share">공유</string>
+    <string name="share_scorecard_title">경기 기록 공유</string>
 </resources>
