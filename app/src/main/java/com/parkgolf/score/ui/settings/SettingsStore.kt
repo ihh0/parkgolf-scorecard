@@ -22,11 +22,16 @@ class SettingsStore(context: Context) {
         get() = prefs.getBoolean(KEY_PINCH_ZOOM, true)      // 기본 켜짐
         set(value) { prefs.edit().putBoolean(KEY_PINCH_ZOOM, value).apply() }
 
+    var soundEnabled: Boolean
+        get() = prefs.getBoolean(KEY_SOUND, true)            // 기본 켜짐
+        set(value) { prefs.edit().putBoolean(KEY_SOUND, value).apply() }
+
     companion object {
         const val DEFAULT_NAME = "나"
         private const val KEY_THEME = "theme"
         private const val KEY_NAME = "default_player_name"
         private const val KEY_FONT_SCALE = "font_scale"
         private const val KEY_PINCH_ZOOM = "pinch_zoom"
+        private const val KEY_SOUND = "sound_enabled"
     }
 }

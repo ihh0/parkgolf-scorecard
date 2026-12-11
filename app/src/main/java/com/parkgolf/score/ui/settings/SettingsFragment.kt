@@ -87,6 +87,16 @@ class SettingsFragment : Fragment(R.layout.fragment_settings) {
         binding.switchPinchZoom.setOnCheckedChangeListener { _, checked ->
             store.pinchZoomEnabled = checked
         }
+        binding.switchSound.thumbTintList =
+            ColorStateList(switchStates, intArrayOf(switchOn, offThumb))
+        binding.switchSound.trackTintList = ColorStateList(
+            switchStates,
+            intArrayOf(ColorUtils.setAlphaComponent(switchOn, 0x66), offTrack),
+        )
+        binding.switchSound.isChecked = store.soundEnabled
+        binding.switchSound.setOnCheckedChangeListener { _, checked ->
+            store.soundEnabled = checked
+        }
         binding.etDefaultName.setText(store.defaultPlayerName)
         binding.etDefaultName.doAfterTextChanged { text ->
             val name = text?.toString()?.trim().orEmpty()

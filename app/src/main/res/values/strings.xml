@@ -193,6 +193,10 @@
     <string name="stats_mode_bar">막대</string>
     <string name="stats_mode_line">꺾은선</string>
 
+    <!-- touch feedback -->
+    <string name="sound_title">효과음</string>
+    <string name="sound_desc">홀 이동·완료 시 소리로 알려드려요</string>
+
     <!-- record share -->
     <string name="share">공유</string>
     <string name="share_scorecard_title">경기 기록 공유</string>
