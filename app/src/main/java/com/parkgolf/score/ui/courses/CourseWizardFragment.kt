@@ -11,6 +11,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.color.MaterialColors
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.parkgolf.score.App
 import com.parkgolf.score.R
 import com.parkgolf.score.data.ParkGolfRepository
@@ -146,7 +147,7 @@ class CourseWizardFragment : Fragment(R.layout.fragment_course_wizard) {
 
     private fun isStepValid(step: Int, draft: CourseDraft): Boolean = when (step) {
         0 -> CourseWizardLogic.venueStepValid(draft)
-        1 -> CourseWizardLogic.courseStepValid(draft.courseName, existingCourseNames)
+        1 -> draft.courseName.isNotBlank() // 중복이어도 활성 — 다음에서 '기존 코스로 시작' 팝업으로 분기
         2 -> CourseWizardLogic.holeStepValid(draft.pars)
         else -> true
     }
@@ -154,8 +155,38 @@ class CourseWizardFragment : Fragment(R.layout.fragment_course_wizard) {
     private fun onNext(binding: FragmentCourseWizardBinding, repo: ParkGolfRepository) {
         val d = vm.draft.value ?: return
         if (!isStepValid(d.step, d)) return
+        // 코스 이름 단계에서 중복이면 '이 코스로 바로 게임 시작' 팝업.
+        if (d.step == 1 && CourseWizardLogic.isDuplicateCourseName(d.courseName, existingCourseNames)) {
+            showUseExistingCoursePopup(repo, d)
+            return
+        }
         if (d.step == CourseWizardLogic.MAX_STEP) save(binding, repo)
         else vm.next()
+    }
+
+    private fun showUseExistingCoursePopup(repo: ParkGolfRepository, draft: CourseDraft) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.dup_course_title)
+            .setMessage(getString(R.string.dup_course_message, draft.courseName.trim()))
+            .setPositiveButton(R.string.dup_course_start) { _, _ -> startGameWithExisting(repo, draft) }
+            .setNegativeButton(R.string.dup_course_rename, null)
+            .show()
+    }
+
+    /** 중복 입력한 이름의 기존 코스를 찾아 바로 게임 진행(참가자 설정)으로 넘어간다. */
+    private fun startGameWithExisting(repo: ParkGolfRepository, draft: CourseDraft) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val venueId = CourseWizardLogic.resolveVenueId(draft.venueName, venues, draft.editingVenueId)
+                ?: return@launch
+            val course = repo.coursesForVenue(venueId).firstOrNull {
+                it.name.trim().equals(draft.courseName.trim(), ignoreCase = true)
+            } ?: return@launch
+            SelectionHolder.reset()
+            SelectionHolder.venueId = venueId
+            SelectionHolder.venueName = draft.venueName.trim()
+            SelectionHolder.chosenCourseIds.add(course.id)
+            findNavController().navigate(R.id.playerSetupFragment)
+        }
     }
 
     private fun refreshExistingCourses(repo: ParkGolfRepository, venueName: String) {
@@ -184,10 +215,9 @@ class CourseWizardFragment : Fragment(R.layout.fragment_course_wizard) {
         val d = vm.draft.value ?: return
         binding.stepCourse.chipVenue.text = d.venueName
         val dup = CourseWizardLogic.isDuplicateCourseName(d.courseName, existingCourseNames)
+        // 중복은 차단이 아니라 안내 — 빨간 입력칸 대신 기본 배경 유지, 배너만 안내 톤으로 표시.
         binding.stepCourse.errorDuplicate.isVisible = dup
-        binding.stepCourse.etCourseName.setBackgroundResource(
-            if (dup) R.drawable.bg_input_error else R.drawable.bg_input
-        )
+        binding.stepCourse.etCourseName.setBackgroundResource(R.drawable.bg_input)
         binding.stepCourse.tvExistingLabel.isVisible = existingCourseNames.isNotEmpty()
         val flex = binding.stepCourse.flexExistingCourses
         flex.removeAllViews()
