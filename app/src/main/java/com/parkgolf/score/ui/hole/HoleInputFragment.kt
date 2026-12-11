@@ -14,6 +14,7 @@ import com.parkgolf.score.data.ParkGolfRepository
 import com.parkgolf.score.domain.Scoring
 import com.parkgolf.score.ui.RoundSessionViewModel
 import com.parkgolf.score.ui.common.Haptics
+import com.parkgolf.score.ui.common.GameSounds
 import com.parkgolf.score.ui.common.confirmYesNo
 import com.parkgolf.score.ui.common.onBackPressed
 import kotlinx.coroutines.launch
@@ -55,9 +56,11 @@ class HoleInputFragment : Fragment(R.layout.fragment_hole_input) {
         binding.btnNext.setOnClickListener {
             if (holeVm.isLastHole()) {
                 Haptics.complete(requireContext())
+                GameSounds.complete(requireContext())
                 findNavController().navigate(R.id.roundSummaryFragment)
             } else {
                 Haptics.next(requireContext())
+                GameSounds.holeIn(requireContext())
                 holeVm.next(); render(binding, rows)
             }
         }
@@ -66,6 +69,7 @@ class HoleInputFragment : Fragment(R.layout.fragment_hole_input) {
             holeVm.prev(); render(binding, rows)
         }
         binding.btnGrid.setOnClickListener { findNavController().navigate(R.id.gridViewFragment) }
+        GameSounds.preload(requireContext())
 
         findNavController().currentBackStackEntry?.savedStateHandle
             ?.getLiveData<Int>("jumpToHole")?.observe(viewLifecycleOwner) { idx ->
