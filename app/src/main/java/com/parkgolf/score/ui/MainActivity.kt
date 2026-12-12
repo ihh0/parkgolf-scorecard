@@ -4,7 +4,11 @@ import android.content.Context
 import android.content.res.Configuration
 import android.os.Bundle
 import android.view.MotionEvent
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import com.parkgolf.score.App
 import com.parkgolf.score.R
 import com.parkgolf.score.ui.common.PinchFontZoomController
@@ -24,7 +28,19 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(ThemeCatalog.styleFor(App.settings(application).themeKey))
         super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false) // edge-to-edge 명시(버전 간 일관)
         setContentView(R.layout.activity_main)
+
+        // 시스템 바(+컷아웃) 영역만큼 콘텐츠에 패딩 → 모든 화면 겹침 방지(전역 1곳).
+        val navHost = findViewById<View>(R.id.nav_host)
+        ViewCompat.setOnApplyWindowInsetsListener(navHost) { v, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
+
         pinchZoom = PinchFontZoomController(
             activity = this,
             store = App.settings(application),
