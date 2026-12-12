@@ -54,9 +54,13 @@
     <string name="existing_venue">기존 구장</string>
     <string name="saved_venues">저장된 구장</string>
     <string name="existing_venue_banner">이미 저장된 구장입니다. 코스를 추가하면 해당 구장에 통합됩니다.</string>
-    <string name="course_name_helper">같은 구장 내 중복된 코스명은 사용할 수 없습니다</string>
+    <string name="course_name_helper">같은 구장에 이미 있는 이름이면, 그 코스로 바로 게임을 시작할 수 있어요</string>
     <string name="course_name_example">예: A코스, 챔피언코스</string>
-    <string name="course_name_duplicate">이미 존재하는 코스명입니다</string>
+    <string name="course_name_duplicate">이미 있는 코스예요 · \'다음\'에서 바로 시작할 수 있어요</string>
+    <string name="dup_course_title">이미 있는 코스예요</string>
+    <string name="dup_course_message">\'%1$s\' 코스로 바로 게임을 시작할까요?</string>
+    <string name="dup_course_start">게임 시작</string>
+    <string name="dup_course_rename">이름 변경</string>
     <string name="existing_courses_label">이 구장의 기존 코스</string>
     <string name="hole_setup_helper">홀별 파를 조정하고 홀을 추가/삭제하세요</string>
     <string name="total_holes_label">총 홀 수</string>

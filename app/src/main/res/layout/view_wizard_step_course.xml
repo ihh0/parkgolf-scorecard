@@ -26,10 +26,11 @@
             android:orientation="horizontal" android:gravity="center_vertical"
             android:layout_marginTop="10dp" android:visibility="gone">
             <ImageView android:layout_width="17dp" android:layout_height="17dp"
-                android:src="@drawable/ic_alert_circle" android:importantForAccessibility="no" />
+                android:src="@drawable/ic_alert_circle" android:importantForAccessibility="no"
+                android:tint="?attr/parkMutedForeground" />
             <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginStart="8dp" android:text="@string/course_name_duplicate"
-                android:textColor="@color/destructive" android:textStyle="bold" />
+                android:textColor="?attr/parkMutedForeground" android:textStyle="bold" />
         </LinearLayout>
         <TextView android:id="@+id/tvExistingLabel"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
