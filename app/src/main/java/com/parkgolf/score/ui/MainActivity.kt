@@ -32,12 +32,15 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         // 시스템 바(+컷아웃) 영역만큼 콘텐츠에 패딩 → 모든 화면 겹침 방지(전역 1곳).
+        // 상단 인셋만큼 상태바 밴드(parkPrimary) 높이를 맞춰 테마 강조색으로 채운다.
         val navHost = findViewById<View>(R.id.nav_host)
+        val statusBarScrim = findViewById<View>(R.id.statusBarScrim)
         ViewCompat.setOnApplyWindowInsetsListener(navHost) { v, insets ->
             val bars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            statusBarScrim.layoutParams = statusBarScrim.layoutParams.apply { height = bars.top }
             WindowInsetsCompat.CONSUMED
         }
 

@@ -12,6 +12,14 @@
         app:defaultNavHost="true"
         app:navGraph="@navigation/nav_graph" />
 
+    <!-- 상태바 영역 테마 강조색 밴드(높이는 런타임에 상단 인셋으로 설정). -->
+    <View
+        android:id="@+id/statusBarScrim"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_gravity="top"
+        android:background="?attr/parkPrimary" />
+
     <LinearLayout
         android:id="@+id/fontZoomIndicator"
         android:layout_width="wrap_content"
